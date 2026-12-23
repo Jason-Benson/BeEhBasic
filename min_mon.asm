@@ -272,7 +272,7 @@ LAB_mess
       ;.word NMI           ; NMI vector
       .word RES_vec           ; RESET vector
       .word IRQ_vec           ; IRQ vector
-
+      .include "life.asm"
       .end RES_vec            ; set start at reset vector
       
 
