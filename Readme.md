@@ -1,3 +1,28 @@
+# BeEhBasic, serial terminal build
+
+Derived from EhBASIC, by Lee Davison. This is a fork of
+[NormalLuser's BeEhBasic](https://github.com/NormalLuser/BeEhBasic),
+set up for a Ben Eater style 65C02 computer used over a serial terminal,
+with no VGA card. For non-commercial use only, per EhBASIC's terms.
+
+Changes from the original:
+
+- Pressing Enter at the memory size prompt uses all available RAM.
+  Enter 8192 instead if you have the VGA card.
+- Wozmon output works with the W65C51N, whose transmit-empty flag is
+  always set. It now uses a fixed delay between characters.
+- Wozmon's input buffer moved to $3F00, out of BASIC's memory.
+- Conway's Game of Life in ROM. Start it with `CALL $E000` from BASIC or
+  `E000R` from Wozmon. It overwrites any BASIC program in memory.
+- Builds without editing a hard-coded Windows path.
+
+Serial delays are set for a 1 MHz clock at 19200 baud. For a faster clock,
+raise the `LDY #2` in `ACIAdelay` (`min_mon.asm`) and `CLOCK_MHZ` (`life.asm`).
+
+The original README follows.
+
+---
+
 **BeEhBasic.**
 **EhBasic for your Ben Eater 6502 Breadboard Computer.**
 
