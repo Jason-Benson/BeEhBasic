@@ -124,7 +124,7 @@ ACIAdelay
       PHY                     ; Save Y Reg
       PHX                     ; Save X Reg
 DELAY_LOOP
-      LDY   #6                ; Get delay value (clock rate in MHz 2 clock cycles)
+      LDY   #2                ; Get delay value (clock rate in MHz 2 clock cycles)
 MINIDLY
       LDX   #$68              ; Seed X reg
 DELAY_1
@@ -256,7 +256,7 @@ LAB_mess
 
 ; .org $ADD0
   .segment "Image"
-      .incbin "C:\Projects\6502\BeEhBasic\bk.bin"
+      .incbin "bk.bin"
 ; .org $FE06
   .segment "BkLoad"
       .incbin "bkmove.bin"    

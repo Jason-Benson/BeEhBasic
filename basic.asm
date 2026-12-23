@@ -69,7 +69,7 @@
 
 ;Fifty1Ford:
 ; Changed below so Baic does not overwrite/use Ben Eater video ram by default.
-Ram_top           = $2000     ; end of user RAM+1 (set as needed, should be page aligned)
+Ram_top           = $3F00     ; end of user RAM+1 (set as needed, should be page aligned)
 Display           = $2000     ;Start of memory mapped display. 100x64 mapped to 128x64
                               ;IE, 2 lines for each high order address
 
@@ -9228,7 +9228,7 @@ GFX_Startup:
 
 
 LAB_MSZM
-      .byte $0D,$0A,"Memory size <Enter> for default, 16384 for max NO VGA",$00
+      .byte $0D,$0A,"Memory size <Enter> for max, 8192 for VGA",$00
 
 LAB_SMSG
       .byte " Bytes free",$0D,$0A,$0A

@@ -15,7 +15,7 @@ ACIA_CMD    = ACIA+2
 ACIA_SR     = ACIA+1
 ACIA_DAT    = ACIA
 
-IN          = $1F41 ;$0200          ;*Input buffer
+IN          = $3F00 ;$0200          ;*Input buffer
 XAML        = $E2            ;*Index pointers
 XAMH        = $E3
 STL         = $E4
@@ -206,9 +206,16 @@ PRHEX       AND #$0F        ;Mask LSD for hex print.
 ECHO        PHA             ;*Save A
             AND #$7F        ;*Change to "standard ASCII"
             STA ACIA_DAT    ;*Send it.
-pWAIT       LDA ACIA_SR     ;*Load status register for ACIA
-            AND #$10        ;*Mask bit 4.
-            BEQ    pWAIT    ;*ACIA not done yet, wait.
+            PHX             ; 65C02: save X and Y, Wozmon uses both
+            PHY
+            LDY #3          ; outer count
+EDLY1       LDX #$FF
+EDLY2       DEX
+            BNE EDLY2
+            DEY
+            BNE EDLY1
+            PLY
+            PLX
             PLA             ;*Restore A
             RTS             ;*Done, over and out...
 
